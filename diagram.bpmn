@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_0ho9dkd" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.6.1">
+  <bpmn:collaboration id="Collaboration_0wsxgpe">
+    <bpmn:participant id="Participant_0gkccd2" name="Usuário" processRef="Process_01vv1p7" />
+    <bpmn:participant id="Participant_146urdx" name="Sistema" processRef="Process_00bqoes" />
+    <bpmn:participant id="Participant_174msq1" name="Banco de Dados" processRef="Process_1hsjt0y" />
+    <bpmn:messageFlow id="Flow_1kiv9r6" sourceRef="Activity_016gzgu" targetRef="Event_1b8pz9v" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_01vv1p7" isExecutable="false">
+    <bpmn:startEvent id="Event_1b8pz9v" name="Pagar Pix" />
+  </bpmn:process>
+  <bpmn:process id="Process_00bqoes">
+    <bpmn:task id="Activity_016gzgu" name="Gerar QRCODE">
+      <bpmn:outgoing>Flow_01g4cea</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_11k9owr" name="atualiza banco">
+      <bpmn:incoming>Flow_01z7mhb</bpmn:incoming>
+      <bpmn:dataOutputAssociation id="DataOutputAssociation_1amxcpa">
+        <bpmn:targetRef>DataStoreReference_191krb2</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="Event_1d9awop" name="Finaliza">
+      <bpmn:incoming>Flow_0xqbe5p</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Gateway_0qfkvi7">
+      <bpmn:incoming>Flow_01g4cea</bpmn:incoming>
+      <bpmn:outgoing>Flow_01z7mhb</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0xqbe5p</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_01g4cea" sourceRef="Activity_016gzgu" targetRef="Gateway_0qfkvi7" />
+    <bpmn:sequenceFlow id="Flow_01z7mhb" name="Sim" sourceRef="Gateway_0qfkvi7" targetRef="Activity_11k9owr" />
+    <bpmn:sequenceFlow id="Flow_0xqbe5p" name="Não" sourceRef="Gateway_0qfkvi7" targetRef="Event_1d9awop" />
+  </bpmn:process>
+  <bpmn:process id="Process_1hsjt0y">
+    <bpmn:dataStoreReference id="DataStoreReference_191krb2" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_0wsxgpe">
+      <bpmndi:BPMNShape id="Participant_0gkccd2_di" bpmnElement="Participant_0gkccd2" isHorizontal="true">
+        <dc:Bounds x="170" y="80" width="600" height="250" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1b8pz9v_di" bpmnElement="Event_1b8pz9v">
+        <dc:Bounds x="232" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="226" y="108" width="48" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_146urdx_di" bpmnElement="Participant_146urdx" isHorizontal="true">
+        <dc:Bounds x="170" y="300" width="600" height="280" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_016gzgu_di" bpmnElement="Activity_016gzgu">
+        <dc:Bounds x="220" y="430" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_11k9owr_di" bpmnElement="Activity_11k9owr">
+        <dc:Bounds x="510" y="360" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1d9awop_di" bpmnElement="Event_1d9awop">
+        <dc:Bounds x="382" y="522" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="381" y="565" width="38" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0qfkvi7_di" bpmnElement="Gateway_0qfkvi7" isMarkerVisible="true">
+        <dc:Bounds x="375" y="405" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_01g4cea_di" bpmnElement="Flow_01g4cea">
+        <di:waypoint x="320" y="470" />
+        <di:waypoint x="348" y="470" />
+        <di:waypoint x="348" y="430" />
+        <di:waypoint x="375" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_01z7mhb_di" bpmnElement="Flow_01z7mhb">
+        <di:waypoint x="425" y="430" />
+        <di:waypoint x="473" y="430" />
+        <di:waypoint x="473" y="380" />
+        <di:waypoint x="510" y="380" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="476" y="381" width="19" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0xqbe5p_di" bpmnElement="Flow_0xqbe5p">
+        <di:waypoint x="400" y="455" />
+        <di:waypoint x="400" y="522" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="405" y="486" width="21" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_174msq1_di" bpmnElement="Participant_174msq1" isHorizontal="true">
+        <dc:Bounds x="170" y="580" width="600" height="230" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataStoreReference_191krb2_di" bpmnElement="DataStoreReference_191krb2">
+        <dc:Bounds x="545" y="655" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1kiv9r6_di" bpmnElement="Flow_1kiv9r6">
+        <di:waypoint x="250" y="430" />
+        <di:waypoint x="250" y="168" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOutputAssociation_1amxcpa_di" bpmnElement="DataOutputAssociation_1amxcpa">
+        <di:waypoint x="561" y="440" />
+        <di:waypoint x="564" y="655" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
